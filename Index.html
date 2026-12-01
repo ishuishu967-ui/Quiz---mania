@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz Mania</title>
+<style>
+body{font-family:Arial;text-align:center;background:linear-gradient(135deg,#25105e,#2879d9);padding:25px 10px}.card{background:white;border-radius:22px;padding:25px;max-width:400px;margin:auto}h1{color:#6039c9}button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:12px;background:#e8e1ff;color:#352078;font-size:16px;font-weight:bold}.main{background:#633bd0;color:white}#quiz,#end{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+<div id="home"><h1>🎯 QUIZ MANIA</h1><h2>Welcome Champion!</h2><p>Ready for 5 exciting questions?</p><button class="main" onclick="start()">START QUIZ 🚀</button></div>
+<div id="quiz"><p id="num"></p><h2 id="q"></h2><div id="opts"></div><p id="msg"></p><button class="main" id="next" onclick="advance()" style="display:none">NEXT ➜</button></div>
+<div id="end"><h1>🏆 Quiz Complete!</h1><h2 id="result"></h2><button class="main" onclick="start()">PLAY AGAIN</button></div>
+</div>
+<script>
+let data=[["Red Planet?",["Mars","Earth","Venus"],0],["CPU means?",["Central Processing Unit","Computer Power Unit","Control Unit"],0],["National Anthem writer?",["Gandhi","Tagore","Nehru"],1],["12 × 8?",["86","96","88"],1],["Largest ocean?",["Indian","Pacific","Atlantic"],1]],i=0,s=0,locked=false;
+function start(){i=0;s=0;home.style.display="none";end.style.display="none";quiz.style.display="block";show()}
+function show(){locked=false;num.textContent="Question "+(i+1)+" / 5";q.textContent=data[i][0];msg.textContent="";next.style.display="none";opts.innerHTML="";data[i][1].forEach((v,j)=>{let b=document.createElement("button");b.textContent=v;b.onclick=()=>{if(locked)return;locked=true;if(j===data[i][2]){s++;msg.textContent="✅ Correct!"}else msg.textContent="❌ Correct: "+data[i][1][data[i][2]];next.style.display="block"};opts.appendChild(b)})}
+function advance(){i++;if(i===5){quiz.style.display="none";end.style.display="block";result.textContent="Your Score: "+s+" / 5"}else show()}
+</script>
+</body>
+</html>
